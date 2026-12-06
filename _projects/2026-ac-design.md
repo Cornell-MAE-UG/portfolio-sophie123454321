@@ -3,8 +3,8 @@ layout: project
 title: Automobile A/C Refrigerant Conversion (R-134a to R-1234yf)
 description: Thermodynamic redesign of a vapor-compression A/C cycle for a new refrigerant at fixed cooling capacity
 technologies: [Thermodynamics, Vapor-Compression Cycles, Refrigerant Property Tables]
-image: /assets/images/ac-system.jpg
-imagealt: Hand-drawn schematic of a vapor-compression cycle with compressor, condenser, expansion valve, and evaporator
+image: /assets/images/car-ac-system.jpg
+imagealt: Schematic of a vapor-compression cycle with compressor, condenser, expansion valve, and evaporator in a car
 ---
 
 *MAE 2210 project. Original solution worked by hand, digitized here.*
@@ -14,6 +14,8 @@ An automobile air-conditioning system is being redesigned to use R-1234yf instea
 ## System and Assumptions
 
 The system is a conventional vapor-compression cycle: compressor (1 → 2), condenser (2 → 3), expansion valve (3 → 4), evaporator (4 → 1).
+
+<img src="{{ '/assets/images/ac-system.jpg' | relative_url }}" alt="Vapor-compression A/C cycle schematic" style="width:100%; max-width:900px; height:auto;">
 
 | Parameter | Specified value |
 |---|---|
@@ -87,10 +89,10 @@ Compared with R-134a (3.64), the ratio is smaller by (3.64 − 3.49) / 3.64 × 1
 ### Part B: Thermodynamic States
 
 **State 1** (saturated vapor at 5 °C):
-h₁ = h<sub>g</sub>(5 °C) = 366.52 kJ/kg, s₁ = s<sub>g</sub>(5 °C) = 1.5987 kJ/(kg·K), v₁ = v<sub>g</sub>(5 °C) = 0.0482 m³/kg
+h₁ = h<sub>g</sub>(5 °C) = **366.52 kJ/kg**, s₁ = s<sub>g</sub>(5 °C) = **1.5987 kJ/(kg·K)**, v₁ = v<sub>g</sub>(5 °C) = **0.0482 m³/kg**
 
 **State 3** (saturated liquid at 50 °C):
-h₃ = h<sub>f</sub>(50 °C) = 269.85 kJ/kg
+h₃ = h<sub>f</sub>(50 °C) = **269.85 kJ/kg**
 
 **State 4** (isenthalpic expansion to P₄ = 3.73 bar):
 h₄ = h₃ = 269.85 kJ/kg. At 3.73 bar, h<sub>f</sub> = 206.51 kJ/kg and h<sub>g</sub> = 366.52 kJ/kg, so
@@ -98,7 +100,7 @@ h₄ = h₃ = 269.85 kJ/kg. At 3.73 bar, h<sub>f</sub> = 206.51 kJ/kg and h<sub>
 x₄ = (h₄ − h<sub>f</sub>) / (h<sub>g</sub> − h<sub>f</sub>) = (269.85 − 206.51) / (366.52 − 206.51) = **0.396**
 
 **State 2s** (s₂ₛ = s₁ = 1.5987 kJ/(kg·K), P₂ = 13.02 bar):
-At 13.02 bar, s<sub>g</sub> = 1.6092 and s<sub>f</sub> = 1.2312 kJ/(kg·K). Since s₂ₛ < s<sub>g</sub>, **state 2s lies inside the saturation dome** (a two-phase mixture), not in the superheated region.
+At 13.02 bar, s<sub>g</sub> = 1.6092 and s<sub>f</sub> = 1.2312 kJ/(kg·K). Since s<sub>f</sub> < s₂ₛ < s<sub>g</sub>, **state 2s lies inside the saturation dome** (a two-phase mixture), not in the superheated region.
 
 x₂ₛ = (s₂ₛ − s<sub>f</sub>) / (s<sub>g</sub> − s<sub>f</sub>) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = **0.972**
 
@@ -150,7 +152,7 @@ Percent change = (R-1234yf − R-134a) / R-134a × 100.
 | Condenser heat rejection (kW) | 8.29 | 8.478 | +2.27 % |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.67 | +14.50 % |
 
-Enthalpy values depend on each refrigerant's reference state, so absolute enthalpies cannot be compared directly. Only differences (q<sub>e</sub>, w<sub>c</sub>) are meaningful.
+*Enthalpy values depend on each refrigerant's reference state, so absolute enthalpies cannot be compared directly. Only differences are meaningful.
 
 ---
 
@@ -160,7 +162,7 @@ Enthalpy values depend on each refrigerant's reference state, so absolute enthal
 
 1. **Mass flow rate:** 33.6 % higher than the baseline (0.05031 kg/s).
 2. **Compressor inlet volume flow:** 14.50 % higher than the baseline (10.19 m³/h).
-3. **Compressor displacement:** With unchanged speed and volumetric efficiency, V<sub>d,yf</sub> / V<sub>d,134a</sub> = V̇₁,yf / V̇₁,134a = 1.145, so the compressor would need to be about **14.5 % larger**.
+3. **Compressor displacement:** With unchanged speed and volumetric efficiency, V<sub>d,yf</sub> / V<sub>d,134a</sub> = V̇₁,yf / V̇₁,134a = 1.145, so the compressor would need to be about 14.5 % larger.
 4. **Compressor power:** 10.52 % higher than the baseline (1.79 kW).
 5. **Cooling COP:** 9.49 % lower than the baseline (3.63).
 6. **Condenser heat rejection:** 2.27 % higher than the baseline (8.29 kW).
@@ -168,10 +170,10 @@ Enthalpy values depend on each refrigerant's reference state, so absolute enthal
 
 **Engineering discussion**
 
-Holding Q̇ₑ, Tₑ, and T꜀ fixed does not hold the cycle fixed. R-1234yf absorbs less heat per kilogram (96.67 vs. 129.20 kJ/kg, about 25 % less), so it needs 33.6 % more mass flow for the same 6.50 kW. Its vapor is also denser than R-134a's at the compressor inlet, but not enough to offset that, so the volume flow the compressor must pump still rises 14.5 %. At the same speed and volumetric efficiency, this requires a compressor with about 14.5 % more displacement. The compressor is also doing more work: its power rises 10.5 % and COP falls 9.5 %, because the refrigerant spends more of its enthalpy rise on compression relative to the cooling it delivers. This extra work shows up as 2.3 % more heat to reject, so the condenser must handle a slightly larger load.
+Holding Q̇ₑ, Tₑ, and T꜀ fixed does not hold the cycle fixed. R-1234yf absorbs less heat per kilogram (about 25 % less), so it needs 33.6 % more mass flow for the same 6.50 kW. The compressor is also doing more work (increasing by 10.5 %), causing the COP to fall 9.5 %. This extra work shows up as 2.3 % more heat to reject, so the condenser must handle a slightly larger load.
 
-The expansion valve is affected too. More of the flow flashes to vapor (x₄ = 0.396 vs. 0.329), and the valve must pass a 33.6 % higher mass flow of this two-phase mixture across a similar pressure difference (about 9.3 bar vs. 9.6 bar). The orifice or valve characteristic therefore has to be resized for the new flow rate and fluid properties.
+The expansion valve is affected too. More flow flashes to vapor (x₄ = 0.396 vs. 0.329), and the valve must pass a higher mass flow across a similar pressure difference (about 9.3 bar vs. 9.6 bar). This may required the valve to be resized to accomodate the new fluid properties.
 
-The saturation pressures themselves change by only a few percent, so the pressure-rating of the components is not the main concern here. The main changes are in the flow capacity of the compressor and expansion valve. That is why a refrigerant swap at identical cooling capacity and temperatures still requires redesigning those components.
+The operating pressures only change by a few percent, so the main concerns are in the flow capacity of the compressor and expansion valve. That is why a refrigerant swap at identical cooling capacity and temperatures still requires redesigning those components.
 
 *This is a simplified comparison. Real systems also have pressure losses, superheat, subcooling, compressor maps, variable speed, and heat-exchanger approach temperatures.*
